@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haruna Abdullahi | Virtual Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D2340;
+    --blue: #1B6CA8;
+    --blue-light: #EBF3FB;
+    --blue-mid: #4A9DD4;
+    --gold: #C8973A;
+    --gold-light: #FDF4E7;
+    --white: #FFFFFF;
+    --offwhite: #F8F7F4;
+    --text: #1A1A2E;
+    --muted: #5C6478;
+    --border: #E2E8F0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--navy);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--blue); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding-top: 60px;
+    background: var(--white);
+  }
+
+  .hero-left {
+    padding: 5rem 3rem 5rem 6rem;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--blue-light);
+    color: var(--blue);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+
+  .hero-name em {
+    color: var(--blue);
+    font-style: italic;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.85rem 1.8rem;
+    border-radius: 0.35rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--blue); transform: translateY(-1px); }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1.5px solid var(--navy);
+    color: var(--navy);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.85rem 1.8rem;
+    border-radius: 0.35rem;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+  }
+
+  .btn-outline:hover {
+    background: var(--navy);
+    color: var(--white);
+    transform: translateY(-1px);
+  }
+
+  .hero-right {
+    background: var(--blue-light);
+    height: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-card {
+    background: var(--white);
+    border-radius: 1rem;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 360px;
+    box-shadow: 0 4px 40px rgba(13,35,64,0.08);
+  }
+
+  .avatar-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.2rem;
+  }
+
+  .hero-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    text-align: center;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+
+  .hero-card .role {
+    text-align: center;
+    color: var(--blue);
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .stat-box {
+    background: var(--offwhite);
+    border-radius: 0.6rem;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    color: var(--navy);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .availability-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #ECFDF5;
+    color: #065F46;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    justify-content: center;
+  }
+
+  .dot-green {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10B981;
+    animation: pulse 2s infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 5rem 6rem;
+  }
+
+  .section-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 560px;
+    line-height: 1.8;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--offwhite);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .about-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  .check {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .about-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .info-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1rem 1.2rem;
+    background: var(--white);
+    border-radius: 0.6rem;
+    border-left: 3px solid var(--blue);
+  }
+
+  .info-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .info-value {
+    font-size: 0.95rem;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--white); }
+
+  .skills-intro {
+    max-width: 700px;
+    margin: 0 auto 3rem;
+    text-align: center;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .skill-card {
+    background: var(--offwhite);
+    border-radius: 0.8rem;
+    padding: 1.6rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .skill-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(13,35,64,0.08);
+  }
+
+  .skill-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .skill-card h4 {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+  }
+
+  .skill-card p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── TOOLS ── */
+  #tools { background: var(--navy); }
+
+  #tools .section-tag { color: var(--gold); }
+  #tools .section-title { color: var(--white); }
+  #tools .section-desc { color: rgba(255,255,255,0.6); }
+
+  .tools-header { max-width: 580px; margin-bottom: 3rem; }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+  }
+
+  .tool-pill {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 0.6rem;
+    padding: 1rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.88);
+    transition: background 0.2s;
+  }
+
+  .tool-pill:hover { background: rgba(255,255,255,0.13); }
+
+  .tool-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--offwhite); }
+
+  .services-intro { margin-bottom: 3rem; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: var(--white);
+    border-radius: 0.8rem;
+    padding: 2rem;
+    border-top: 3px solid var(--blue);
+    transition: transform 0.2s;
+  }
+
+  .service-card:hover { transform: translateY(-3px); }
+
+  .service-card h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--navy);
+    margin-bottom: 0.6rem;
+  }
+
+  .service-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--white);
+    text-align: center;
+  }
+
+  .contact-inner {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contact-card {
+    background: var(--blue-light);
+    border-radius: 1rem;
+    padding: 3rem;
+    margin-top: 3rem;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .contact-item {
+    background: var(--white);
+    border-radius: 0.6rem;
+    padding: 1.2rem;
+    text-align: left;
+  }
+
+  .contact-item .label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .contact-item .value {
+    font-size: 0.88rem;
+    color: var(--navy);
+    font-weight: 500;
+    word-break: break-all;
+  }
+
+  .contact-rate {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 0.6rem;
+    padding: 1.2rem 2rem;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-rate span {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.8rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 400px; }
+    .hero-left { padding: 5rem 2rem 3rem; }
+    #about { grid-template-columns: 1fr; padding: 3rem 2rem; }
+    section { padding: 3rem 2rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Haruna A.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-tag">Available for Remote Work</div>
+    <h1 class="hero-name">
+      Haruna<br><em>Abdullahi</em>
+    </h1>
+    <p class="hero-desc">
+      Reliable General Virtual Assistant based in Nigeria, helping businesses stay organised, efficient, and productive — across US time zones.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Hire Me →</a>
+      <a href="#services" class="btn-outline">View Services</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="avatar-circle">HA</div>
+      <h3>Haruna Abdullahi</h3>
+      <div class="role">General Virtual Assistant</div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <span class="stat-num">3+</span>
+          <span class="stat-label">Years Experience</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">5</span>
+          <span class="stat-label">Core Skills</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">$3</span>
+          <span class="stat-label">Starting Rate/hr</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Remote Ready</span>
+        </div>
+      </div>
+      <div class="availability-badge">
+        <div class="dot-green"></div>
+        Open to new clients
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div>
+    <div class="section-tag">About Me</div>
+    <h2 class="section-title">Organised. Proactive.<br>Dependable.</h2>
+    <p class="section-desc">
+      I am a detail-oriented Virtual Assistant with a background in Computer Science and hands-on experience in data entry and administrative support. I thrive in fast-paced remote environments and am committed to keeping your business running smoothly.
+    </p>
+    <ul class="about-list">
+      <li>
+        <div class="check">✓</div>
+        Experienced with email management, scheduling, and admin tasks
+      </li>
+      <li>
+        <div class="check">✓</div>
+        Skilled in data entry, research, and accurate documentation
+      </li>
+      <li>
+        <div class="check">✓</div>
+        Available for graveyard shifts aligned with US timezones
+      </li>
+      <li>
+        <div class="check">✓</div>
+        Strong written English communication skills
+      </li>
+    </ul>
+  </div>
+
+  <div class="about-right">
+    <div class="info-row">
+      <span class="info-label">Location</span>
+      <span class="info-value">Nigeria (Remote)</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Education</span>
+      <span class="info-value">Diploma in Computer Science — Federal University Dutse</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Experience</span>
+      <span class="info-value">Data Entry Manager — 3+ Years</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Work Type</span>
+      <span class="info-value">Part-time to Full-time | Graveyard Shift (US TZ)</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Rate</span>
+      <span class="info-value">$3 – $5 USD per hour</span>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="skills-intro">
+    <div class="section-tag">What I Do Best</div>
+    <h2 class="section-title">Core Competencies</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <span class="skill-icon">📧</span>
+      <h4>Email & Calendar Management</h4>
+      <p>Organising inboxes, drafting replies, scheduling meetings, and keeping calendars running on time.</p>
+    </div>
+    <div class="skill-card">
+      <span class="skill-icon">📊</span>
+      <h4>Data Entry & Research</h4>
+      <p>Accurate data input, internet research, and organised documentation using spreadsheets and databases.</p>
+    </div>
+    <div class="skill-card">
+      <span class="skill-icon">💬</span>
+      <h4>Customer Support</h4>
+      <p>Friendly and professional responses to customer inquiries via chat and email platforms.</p>
+    </div>
+    <div class="skill-card">
+      <span class="skill-icon">📱</span>
+      <h4>Social Media Support</h4>
+      <p>Basic content scheduling, community engagement, and management across Facebook and Instagram.</p>
+    </div>
+    <div class="skill-card">
+      <span class="skill-icon">🎨</span>
+      <h4>Canva Design</h4>
+      <p>Creating simple, clean graphics for social media posts, presentations, and marketing materials.</p>
+    </div>
+    <div class="skill-card">
+      <span class="skill-icon">📋</span>
+      <h4>Task Coordination</h4>
+      <p>Following up on tasks, maintaining organised workflows, and tracking deadlines reliably.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="tools-header">
+    <div class="section-tag">Tech Stack</div>
+    <h2 class="section-title">Tools I Work With</h2>
+    <p class="section-desc">Comfortable with the most common remote work platforms and productivity tools.</p>
+  </div>
+  <div class="tools-grid">
+    <div class="tool-pill"><div class="tool-dot"></div>Gmail</div>
+    <div class="tool-pill"><div class="tool-dot"></div>Google Docs</div>
+    <div class="tool-pill"><div class="tool-dot"></div>Google Sheets</div>
+    <div class="tool-pill"><div class="tool-dot"></div>Google Drive</div>
+    <div class="tool-pill"><div class="tool-dot"></div>Google Meet</div>
+    <div class="tool-pill"><div class="tool-dot"></div>Microsoft Word</div>
+    <div class="tool-pill"><div class="tool-dot"></div>Microsoft Excel</div>
+    <div class="tool-pill"><div class="tool-dot"></div>Microsoft Outlook</div>
+    <div class="tool-pill"><div class="tool-dot"></div>Canva</div>
+    <div class="tool-pill"><div class="tool-dot"></div>Facebook</div>
+    <div class="tool-pill"><div class="tool-dot"></div>Instagram</div>
+    <div class="tool-pill"><div class="tool-dot"></div>Zoom</div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-intro">
+    <div class="section-tag">Services Offered</div>
+    <h2 class="section-title">How I Can Help You</h2>
+    <p class="section-desc">Flexible virtual support tailored to your business needs — whether part-time or full-time.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <h4>Administrative Support</h4>
+      <p>Managing emails, calendars, scheduling appointments, organising files, and handling day-to-day admin tasks so you can focus on what matters most.</p>
+    </div>
+    <div class="service-card">
+      <h4>Data Entry & Documentation</h4>
+      <p>Accurate data entry into spreadsheets, CRMs, or databases. Online research and creating clean, structured reports and documents.</p>
+    </div>
+    <div class="service-card">
+      <h4>Customer Support</h4>
+      <p>Handling customer inquiries via email or live chat with professionalism, empathy, and timely responses to maintain client satisfaction.</p>
+    </div>
+    <div class="service-card">
+      <h4>Social Media Assistance</h4>
+      <p>Basic content creation using Canva, scheduling posts, and supporting engagement across Facebook and Instagram pages.</p>
+    </div>
+    <div class="service-card">
+      <h4>Task & Project Coordination</h4>
+      <p>Tracking deadlines, following up on pending items, maintaining organised to-do lists, and ensuring nothing falls through the cracks.</p>
+    </div>
+    <div class="service-card">
+      <h4>Research & Reporting</h4>
+      <p>Conducting internet research, compiling findings into easy-to-read summaries, and preparing structured reports on request.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-title">Ready to Work Together?</h2>
+    <p class="section-desc" style="margin: 0 auto;">
+      I am currently available and actively looking for remote VA opportunities. Reach out and let's discuss how I can support your business.
+    </p>
+    <div class="contact-card">
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="label">Email</div>
+          <div class="value">Harunaa6217@gmail.com</div>
+        </div>
+        <div class="contact-item">
+          <div class="label">Phone / WhatsApp</div>
+          <div class="value">+234 7011701698</div>
+        </div>
+        <div class="contact-item">
+          <div class="label">Location</div>
+          <div class="value">Nigeria (Remote)</div>
+        </div>
+        <div class="contact-item">
+          <div class="label">Shift Availability</div>
+          <div class="value">Graveyard (US Timezone)</div>
+        </div>
+      </div>
+      <div class="contact-rate">
+        Starting at <span>$3 – $5</span> USD / Hour
+      </div>
+      <a href="mailto:Harunaa6217@gmail.com" class="btn-primary" style="width: 100%; justify-content: center; font-size: 1rem; padding: 1rem;">
+        Send Me an Email →
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Haruna Abdullahi · General Virtual Assistant · Nigeria</p>
+</footer>
+
+</body>
+</html>
